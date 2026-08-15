@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CollectEm – UI Elements</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <h1>CollectEm UI Elements</h1>
+
+  <!-- ── Button ── -->
+  <section class="section" aria-labelledby="btn-heading">
+    <h2 id="btn-heading">Button</h2>
+    <div class="btn-group">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-secondary">Secondary</button>
+      <button class="btn btn-outline">Outline</button>
+      <button class="btn btn-danger">Danger</button>
+      <button class="btn btn-primary" disabled>Disabled</button>
+    </div>
+  </section>
+
+  <!-- ── Input ── -->
+  <section class="section" aria-labelledby="input-heading">
+    <h2 id="input-heading">Input</h2>
+    <div class="form-group">
+      <label for="input-default">Default</label>
+      <input id="input-default" class="input" type="text" placeholder="Type something…" />
+    </div>
+    <div class="form-group">
+      <label for="input-disabled">Disabled</label>
+      <input id="input-disabled" class="input" type="text" placeholder="Not editable" disabled />
+    </div>
+    <div class="form-group">
+      <label for="input-error">With error</label>
+      <input id="input-error" class="input input-error" type="email" placeholder="email@example.com" value="not-an-email" aria-describedby="input-error-msg" />
+      <span id="input-error-msg" class="error-msg">Please enter a valid email address.</span>
+    </div>
+  </section>
+
+  <!-- ── Select ── -->
+  <section class="section" aria-labelledby="select-heading">
+    <h2 id="select-heading">Select</h2>
+    <div class="form-group">
+      <label for="select-category">Category</label>
+      <select id="select-category" class="select">
+        <option value="">Choose a category…</option>
+        <option value="cards">Trading Cards</option>
+        <option value="coins">Coins</option>
+        <option value="stamps">Stamps</option>
+        <option value="comics">Comics</option>
+        <option value="vinyl">Vinyl Records</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="select-sort">Sort by</label>
+      <select id="select-sort" class="select">
+        <option value="newest">Newest first</option>
+        <option value="oldest">Oldest first</option>
+        <option value="az">A → Z</option>
+        <option value="za">Z → A</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- ── Card ── -->
+  <section class="section" aria-labelledby="card-heading">
+    <h2 id="card-heading">Card</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-image" aria-hidden="true">🃏</div>
+        <div class="card-body">
+          <h3 class="card-title">Holographic Charizard</h3>
+          <div class="card-meta">Base Set · 1999</div>
+          <span class="card-badge">Trading Card</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-image" aria-hidden="true">🪙</div>
+        <div class="card-body">
+          <h3 class="card-title">1909 VDB Lincoln Cent</h3>
+          <div class="card-meta">US Mint · Grade MS-65</div>
+          <span class="card-badge">Coin</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-image" aria-hidden="true">📮</div>
+        <div class="card-body">
+          <h3 class="card-title">Inverted Jenny</h3>
+          <div class="card-meta">USPS · 1918</div>
+          <span class="card-badge">Stamp</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-image" aria-hidden="true">🎵</div>
+        <div class="card-body">
+          <h3 class="card-title">Kind of Blue</h3>
+          <div class="card-meta">Miles Davis · 1959</div>
+          <span class="card-badge">Vinyl</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Filter ── -->
+  <section class="section" aria-labelledby="filter-heading">
+    <h2 id="filter-heading">Filter</h2>
+    <div class="filter-bar" role="group" aria-label="Filter by category">
+      <button class="filter-chip active" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-chip" data-filter="cards" aria-pressed="false">Trading Cards</button>
+      <button class="filter-chip" data-filter="coins" aria-pressed="false">Coins</button>
+      <button class="filter-chip" data-filter="stamps" aria-pressed="false">Stamps</button>
+      <button class="filter-chip" data-filter="comics" aria-pressed="false">Comics</button>
+      <button class="filter-chip" data-filter="vinyl" aria-pressed="false">Vinyl</button>
+    </div>
+  </section>
+
+  <!-- ── Search ── -->
+  <section class="section" aria-labelledby="search-heading">
+    <h2 id="search-heading">Search</h2>
+    <div class="search-wrapper">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input
+        class="search-input"
+        type="search"
+        placeholder="Search collection…"
+        aria-label="Search collection"
+      />
+    </div>
+  </section>
+
+  <script>
+    // Filter chip toggle
+    document.querySelector('.filter-bar').addEventListener('click', function (e) {
+      const chip = e.target.closest('.filter-chip');
+      if (!chip) return;
+      this.querySelectorAll('.filter-chip').forEach(c => {
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed', 'false');
+      });
+      chip.classList.add('active');
+      chip.setAttribute('aria-pressed', 'true');
+    });
+  </script>
+</body>
+</html>
