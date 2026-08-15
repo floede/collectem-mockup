@@ -1,0 +1,362 @@
+
+    /* Base Page & Paper Background Setup */
+    :root {
+      --pokedex-red: #dc2626;
+      --pokedex-dark-red: #991b1b;
+      --pokedex-blue: #2563eb;
+      --pokedex-green: #22c55e;
+      --pokedex-yellow: #eab308;
+      --paper-bg: #f7f4eb;
+      --ink-black: #1a1a1a;
+      --card-bg: #ffffff;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      color: var(--ink-black);
+      font-family: 'Comic Neue', 'Chalkboard SE', 'Comic Sans MS', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Hand-drawn SVG distortion filter class */
+    .sketch-border {
+      border: 3px solid var(--ink-black);
+      border-radius: 255px 15px 225px 15px/15px 225px 15px 255px;
+      box-shadow: 4px 4px 0px var(--ink-black);
+      filter: url('#hand-drawn');
+    }
+
+    /* Top Navigation (Pokédex Style Header) */
+    header.pokedex-nav {
+      background-color: var(--pokedex-red);
+      border-bottom: 4px solid var(--ink-black);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 4px 0px rgba(0,0,0,0.15);
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .lens-indicator {
+      width: 42px;
+      height: 42px;
+      background: radial-gradient(circle at 35% 35%, #93c5fd, #2563eb 60%, #1e3a8a);
+      border: 3px solid var(--ink-black);
+      border-radius: 50%;
+      box-shadow: 2px 2px 0 var(--ink-black);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      background: #fff;
+      border: 2px solid var(--ink-black);
+      padding: 0.4rem 0.8rem;
+      font-weight: bold;
+      border-radius: 20px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--ink-black);
+      box-shadow: 2px 2px 0 var(--ink-black);
+    }
+
+    .nav-tab.active {
+      background: var(--pokedex-yellow);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .user-badge {
+      background: #fff;
+      border: 2px solid var(--ink-black);
+      padding: 0.3rem 0.6rem;
+      border-radius: 12px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .user-avatar {
+      width: 20px;
+      height: 20px;
+      background: var(--pokedex-yellow);
+      border-radius: 50%;
+      border: 1.5px solid var(--ink-black);
+      display: inline-block;
+      text-align: center;
+      line-height: 20px;
+      font-size: 12px;
+    }
+
+    /* Layout Wrapper */
+    main.container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-subtitle {
+      color: #555;
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Collection Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      padding: 1rem;
+      position: relative;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #666;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 0.5rem 0;
+    }
+
+    .stat-tag {
+      display: inline-block;
+      background: #eee;
+      border: 1.5px solid var(--ink-black);
+      border-radius: 10px;
+      padding: 0.1rem 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    /* Market Watch Section */
+    .market-section {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .market-column-title {
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid var(--ink-black);
+    }
+    .dot.green { background: var(--pokedex-green); }
+    .dot.red { background: var(--pokedex-red); }
+
+    .market-item {
+      background: var(--paper-bg);
+      border: 2px solid var(--ink-black);
+      border-radius: 12px;
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .market-item-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .card-thumb {
+      width: 40px;
+      height: 56px;
+      background: #ccc;
+      border: 1.5px solid var(--ink-black);
+      border-radius: 4px;
+    }
+
+    .price-tag {
+      text-align: right;
+      font-weight: bold;
+    }
+
+    .change-positive { color: var(--pokedex-green); font-size: 0.8rem; }
+    .change-negative { color: var(--pokedex-red); font-size: 0.8rem; }
+
+    /* Search & Filter Inputs */
+    .filter-panel {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .input-field {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .input-field label {
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    input[type="text"], select {
+      background: #fff;
+      border: 2px solid var(--ink-black);
+      padding: 0.6rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .btn-action {
+      background: var(--pokedex-yellow);
+      border: 2px solid var(--ink-black);
+      padding: 0.6rem 1.2rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink-black);
+      align-self: flex-end;
+    }
+
+    .btn-action:active {
+      transform: translate(2px, 2px);
+      box-shadow: none;
+    }
+
+    /* Sets Grid */
+    .sets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .set-card {
+      background: var(--card-bg);
+      padding: 1rem;
+    }
+
+    .set-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-bar-container {
+      background: #eee;
+      border: 1.5px solid var(--ink-black);
+      height: 10px;
+      border-radius: 5px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .progress-bar-fill {
+      background: var(--pokedex-yellow);
+      height: 100%;
+      width: 25%;
+    }
+
+    /* Wishlist / Cards Grid & Oval Buttons */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1rem;
+    }
+
+    .card-item {
+      background: var(--card-bg);
+      padding: 0.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .card-image-placeholder {
+      width: 100%;
+      height: 160px;
+      background: #e2e8f0;
+      border: 2px solid var(--ink-black);
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .btn-green-capsule {
+      background-color: var(--pokedex-green);
+      color: #fff;
+      border: 2px solid var(--ink-black);
+      border-radius: 50px;
+      padding: 0.3rem 0.8rem;
+      font-weight: bold;
+      font-size: 0.8rem;
+      cursor: pointer;
+      box-shadow: 2px 2px 0 var(--ink-black);
+      width: 100%;
+    }
+
+    /* SVG Filter definition (hidden) */
+    svg.filter-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      overflow: hidden;
+    }

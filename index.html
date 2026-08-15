@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CollectEm - Component Library</title>
+  <link rel="stylesheet" href="global.styles.css">
+</head>
+<body>
+
+  <!-- SVG Distortion Filter for Hand-Drawn / Comic Style -->
+  <svg class="filter-defs">
+    <defs>
+      <filter id="hand-drawn">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Top Navigation Bar -->
+  <header class="pokedex-nav">
+    <div class="nav-left">
+      <div class="lens-indicator"></div>
+      <nav class="nav-tabs">
+        <a href="#" class="nav-tab active">Sets</a>
+        <a href="#" class="nav-tab">Search</a>
+        <a href="#" class="nav-tab">My cards</a>
+        <a href="#" class="nav-tab">Wishlist</a>
+        <a href="#" class="nav-tab">Binder</a>
+        <a href="#" class="nav-tab">Tags</a>
+      </nav>
+    </div>
+    <div class="nav-right">
+      <div class="user-badge">EUR</div>
+      <div class="user-badge">
+        <span class="user-avatar">8</span>
+        SeventhSun
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Page Title Header -->
+    <h1 class="section-title">Your collection</h1>
+    <p class="section-subtitle">What you own, what it's worth, and what the market is doing.</p>
+
+    <!-- Stat Dashboard Cards -->
+    <section class="stats-grid">
+      <div class="stat-card sketch-border">
+        <div class="stat-label">Total Value</div>
+        <div class="stat-value">534,37 €</div>
+        <span class="stat-tag">5 without a price</span>
+      </div>
+      <div class="stat-card sketch-border">
+        <div class="stat-label">Cards Owned</div>
+        <div class="stat-value">159</div>
+        <span class="stat-tag">in 3 portfolios</span>
+      </div>
+      <div class="stat-card sketch-border">
+        <div class="stat-label">Wishlist Found</div>
+        <div class="stat-value">134/597</div>
+        <span class="stat-tag">17 wishlists</span>
+      </div>
+      <div class="stat-card sketch-border">
+        <div class="stat-label">Price Drops</div>
+        <div class="stat-value">6</div>
+        <span class="stat-tag">last 30 days</span>
+      </div>
+    </section>
+
+    <!-- Market Watch Box -->
+    <section class="market-section sketch-border">
+      <h2 style="margin-top: 0;">Market watch</h2>
+      <div class="market-grid">
+        
+        <!-- Good Time to Buy Column -->
+        <div>
+          <div class="market-column-title">
+            <span class="dot green"></span> GOOD TIME TO BUY
+          </div>
+          
+          <div class="market-item">
+            <div class="market-item-info">
+              <div class="card-thumb"></div>
+              <div>
+                <strong>Wigglytuff</strong><br>
+                <small>PHANTASMAL FLAMES</small>
+              </div>
+            </div>
+            <div class="price-tag">
+              5,40 €<br>
+              <span class="change-positive">-50.5%</span>
+            </div>
+          </div>
+
+          <div class="market-item">
+            <div class="market-item-info">
+              <div class="card-thumb"></div>
+              <div>
+                <strong>Marshadow</strong><br>
+                <small>MEGA EVOLUTION</small>
+              </div>
+            </div>
+            <div class="price-tag">
+              17,73 €<br>
+              <span class="change-positive">-40.5%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Maybe Wait Column -->
+        <div>
+          <div class="market-column-title">
+            <span class="dot red"></span> MAYBE WAIT
+          </div>
+
+          <div class="market-item">
+            <div class="market-item-info">
+              <div class="card-thumb"></div>
+              <div>
+                <strong>Toxtricity</strong><br>
+                <small>PHANTASMAL FLAMES</small>
+              </div>
+            </div>
+            <div class="price-tag">
+              2,36 €<br>
+              <span class="change-negative">+295.7%</span>
+            </div>
+          </div>
+
+          <div class="market-item">
+            <div class="market-item-info">
+              <div class="card-thumb"></div>
+              <div>
+                <strong>Mega Camerupt ex</strong><br>
+                <small>MEGA EVOLUTION</small>
+              </div>
+            </div>
+            <div class="price-tag">
+              2,96 €<br>
+              <span class="change-negative">+164.8%</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Search Controls / Filters Section -->
+    <section class="filter-panel sketch-border">
+      <h2 style="margin-top: 0;">Search & Filters</h2>
+      <div class="input-group">
+        <div class="input-field">
+          <label>Pokémon / card name</label>
+          <input type="text" placeholder="e.g. Magikarp">
+        </div>
+        <div class="input-field">
+          <label>Illustrator</label>
+          <input type="text" placeholder="e.g. Shinji Kanda">
+        </div>
+        <div class="input-field">
+          <label>Rarity</label>
+          <select>
+            <option>All Rarities</option>
+            <option>Illustration Rare</option>
+            <option>Special Illustration Rare</option>
+          </select>
+        </div>
+        <button class="btn-action">Search</button>
+      </div>
+    </section>
+
+    <!-- Expansion Sets Grid -->
+    <h2>Mega Evolution Sets</h2>
+    <section class="sets-grid">
+      <div class="set-card sketch-border">
+        <div class="set-header">
+          <span>MEE</span> Mega Evolution Energy
+        </div>
+        <small>0 / 8 owned</small>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="set-card sketch-border">
+        <div class="set-header">
+          <span>MEP</span> Black Star Promos
+        </div>
+        <small>3 / 60 owned</small>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" style="width: 5%;"></div>
+        </div>
+      </div>
+
+      <div class="set-card sketch-border">
+        <div class="set-header">
+          Phantasmal Flames
+        </div>
+        <small>4 / 130 owned</small>
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" style="width: 12%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Individual Card Items / Wishlist Cards Grid -->
+    <h2>Card Wishlist</h2>
+    <section class="cards-grid">
+      <div class="card-item sketch-border">
+        <div class="card-image-placeholder">Makuhita</div>
+        <button class="btn-green-capsule">CAUGHT</button>
+      </div>
+      <div class="card-item sketch-border">
+        <div class="card-image-placeholder">Flygon</div>
+        <button class="btn-green-capsule" style="background:#888;">MISSING</button>
+      </div>
+      <div class="card-item sketch-border">
+        <div class="card-image-placeholder">Grubbin</div>
+        <button class="btn-green-capsule" style="background:#888;">MISSING</button>
+      </div>
+      <div class="card-item sketch-border">
+        <div class="card-image-placeholder">Tynamo</div>
+        <button class="btn-green-capsule">CAUGHT</button>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
